@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Ежедневная тренировка</h2>
+{% if today_workout %}
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">{{ today_workout.title }}</h5>
+        <h6 class="card-subtitle mb-2 text-muted">
+            {{ today_workout.workout_type.name }} - {{ today_workout.get_difficulty_display }}
+        </h6>
+        <p class="card-text">{{ today_workout.description }}</p>
+        <p class="card-text"><strong>Длительность:</strong> {{ today_workout.duration }} минут</p>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    На сегодня тренировок нет. Обратитесь к администратору.
+</div>
+{% endif %}
+{% endblock %}
